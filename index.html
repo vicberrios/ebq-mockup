@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EQ Web Development — Austin, TX</title>
+  <style>
+    /* Reset / base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #fefefe;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    .container {
+      width: 90%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem 0;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255,255,255,0.95);
+      border-bottom: 1px solid #ddd;
+      z-index: 1000;
+    }
+    header .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 60px;
+    }
+    header .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #1a1a1a;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+    nav ul li {
+      margin-left: 1.5rem;
+    }
+    nav ul li a {
+      font-weight: 500;
+    }
+
+    /* Hero */
+    #hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(to right bottom, #005f73, #0a9396);
+      color: white;
+      text-align: center;
+      padding: 0 1rem;
+    }
+    #hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    #hero p {
+      font-size: 1.25rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+    #hero .btn {
+      padding: 0.75rem 1.5rem;
+      background: #94d2bd;
+      color: #033; 
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      border-radius: 4px;
+    }
+    #hero .btn:hover {
+      background: #82c0ab;
+    }
+
+    /* Section styles */
+    section {
+      padding: 4rem 0;
+    }
+    section h2 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      color: #005f73;
+    }
+
+    .services .service-item {
+      margin-bottom: 2rem;
+    }
+    .services .service-item h3 {
+      color: #0a9396;
+      margin-bottom: 0.5rem;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .portfolio-grid .proj {
+      border: 1px solid #ddd;
+      overflow: hidden;
+      border-radius: 6px;
+      padding: 1rem;
+      background: #fff;
+      box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+      max-height: 500px;
+      overflow-y: auto;
+    }
+    .portfolio-grid .proj img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .portfolio-grid .proj .info {
+      padding: 1rem 0 0 0;
+    }
+
+    /* Fantasy Football form styles inside project */
+    #player-form input,
+    #player-form select,
+    #player-form button {
+      display: block;
+      width: 100%;
+      padding: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    #player-form button {
+      background-color: #005f73;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    #player-form button:hover {
+      background-color: #0a9396;
+    }
+
+    #team-list {
+      list-style: none;
+      padding-left: 0;
+      max-height: 180px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    #team-list li {
+      padding: 0.4rem 0.5rem;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+    #team-list li button {
+      background: #d9534f;
+      border: none;
+      color: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+    #team-list li button:hover {
+      background: #c9302c;
+    }
+
+    .about .team {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+    .about .team-member {
+      flex: 1 1 200px;
+      text-align: center;
+    }
+    .about .team-member img {
+      border-radius: 50%;
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      margin-bottom: 1rem;
+    }
+
+    .contact form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .contact form input,
+    .contact form textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+    .contact form button {
+      display: block;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      background: #005f73;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+    .contact form button:hover {
+      background: #0a9396;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      background: #eee;
+      color: #666;
+    }
+
+    /* Mobile nav toggle */
+    .nav-toggle {
+      display: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+    @media (max-width: 768px) {
+      header .nav-container {
+        justify-content: space-between;
+      }
+      nav ul {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 1rem 0;
+        display: none;
+      }
+      nav ul.show {
+        display: flex;
+      }
+      nav ul li {
+        margin: 0.5rem 0;
+        text-align: center;
+      }
+      .nav-toggle {
+        display: block;
+      }
+    }
+
+    /* spacing to account for fixed header */
+    .spacer {
+      height: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container container">
+      <div class="logo">EQ Web Dev</div>
+      <div class="nav-toggle" id="navToggle">☰</div>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="spacer"></div>
+
+  <section id="hero">
+    <div>
+      <h1>EQ Web Development</h1>
+      <p>Building reliable, performant, and beautiful digital experiences for companies based in Austin and beyond.</p>
+      <button class="btn" onclick="scrollToSection('contact')">Get in Touch</button>
+    </div>
+  </section>
+
+  <section id="services" class="container services">
+    <h2>Our Services</h2>
+    <div class="service-item">
+      <h3>Custom Websites & Web Apps</h3>
+      <p>We build tailored web applications that serve your business needs — React, Vue, Node, Django, whatever stack fits.</p>
+    </div>
+    <div class="service-item">
+      <h3>Responsive Design</h3>
+      <p>Sites that look great across devices — mobile, tablet, desktop.</p>
+    </div>
+    <div class="service-item">
+      <h3>Maintenance & Support</h3>
+      <p>Ongoing maintenance, updates, security checks, performance tuning, etc.</p>
+    </div>
+  </section>
+
+  <section id="portfolio" class="container">
+    <h2>Portfolio</h2>
+    <div class="portfolio-grid">
+
+      <!-- Project 1: Fantasy Football -->
+      <div class="proj">
+        <h4>Fantasy Football Team Builder</h4>
+        <p>Build and manage your fantasy football roster. Add players, view your team, and fetch NFL data!</p>
+
+        <form id="player-form" style="margin-bottom: 1rem;">
+          <input type="text" id="player-name" placeholder="Player Name" required />
+          <select id="player-position" required>
